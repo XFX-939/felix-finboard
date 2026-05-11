@@ -1,0 +1,17 @@
+[Unit]
+Description=Felix FinBoard Next.js Frontend
+After=network.target felix-finboard-backend.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/felix-finboard
+Environment=NODE_ENV=production
+Environment=NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8012
+Environment=BACKEND_INTERNAL_URL=http://127.0.0.1:8012
+Environment=PORT=3012
+ExecStart=/usr/bin/npm start -- -H 127.0.0.1 -p 3012
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

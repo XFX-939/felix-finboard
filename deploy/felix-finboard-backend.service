@@ -1,0 +1,16 @@
+[Unit]
+Description=Felix FinBoard FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/felix-finboard/backend
+Environment=FINBOARD_DB_PATH=/opt/felix-finboard/backend/data/finboard.db
+Environment=FINBOARD_CORS_ORIGINS=http://43.166.0.108,http://finboard.xiangfuxing.tech,https://finboard.xiangfuxing.tech,http://127.0.0.1:3012,http://localhost:3012
+Environment=FINBOARD_SCHEDULER_ENABLED=true
+ExecStart=/opt/felix-finboard/backend/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8012
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
